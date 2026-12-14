@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Configuración de tu Kit de Ingeniería Civil</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        blueprint: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo de cuadrícula milimetrada estilo plano de ingeniería */
+        body {
+            background-color: #f8fafc;
+            background-image: 
+                linear-gradient(to right, rgba(14, 116, 144, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(14, 116, 144, 0.06) 1px, transparent 1px),
+                linear-gradient(to right, rgba(14, 116, 144, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(14, 116, 144, 0.03) 1px, transparent 1px);
+            background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+            background-position: -1px -1px;
+        }
+
+        /* Micro-interacciones y transiciones suaves */
+        .option-card {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .option-card:active {
+            transform: scale(0.985);
+        }
+        
+        /* Efecto de sacudida sutil para alertas de límite */
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+        .shake-alert {
+            animation: gentleShake 0.3s ease-in-out;
+        }
+
+        /* Estilo de impresión / Blueprint para la ficha final */
+        .blueprint-card {
+            background: linear-gradient(145deg, #082f49 0%, #0c4a6e 100%);
+            background-image: 
+                radial-gradient(circle at top right, rgba(245, 158, 11, 0.15), transparent 40%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 24px 24px, 24px 24px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-900 pb-16">
+
+    <!-- Barra de Progreso Superior Fija -->
+    <div class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+                <span class="font-mono text-xs font-semibold tracking-wider text-blueprint-950 uppercase">RADAR TÉCNICO // UTN-FRSF</span>
+            </div>
+            <div class="flex items-center gap-3 flex-1 max-w-xs justify-end">
+                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-blueprint-600 to-amber-500 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                </div>
+                <span id="progress-text" class="font-mono text-xs font-bold text-blueprint-900 min-w-[3rem] text-right">0 / 7</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <main class="max-w-3xl mx-auto px-4 pt-8 sm:pt-12">
+        
+        <!-- VISTA 1: CUESTIONARIO INTERACTIVO -->
+        <div id="questionnaire-view" class="space-y-8">
+            
+            <!-- Cabecera Hero -->
+            <header class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/90 relative overflow-hidden">
+                <!-- Detalles técnicos decorativos en esquinas -->
+                <div class="absolute top-3 right-4 font-mono text-[10px] text-slate-400 tracking-widest hidden sm:block">ESC 1:1 // REV. 2027</div>
+                
+                <!-- Badge Triple Celebración -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs sm:text-sm font-semibold mb-5 shadow-xs">
+                    <span>🎓</span>
+                    <span>Edición Triple Celebración: Título UTN-FRSF • Cumple • Navidad</span>
+                </div>
+
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-blueprint-950 tracking-tight leading-tight mb-4">
+                    🚀 Configuración de tu Kit de Ingeniería Civil
+                </h1>
+
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                    ¡Hola, Ingeniera! Como este año celebramos por partida triple (título de la UTN-FRSF, cumple y Navidad), quiero equiparte con herramientas de IA y software profesional de primer nivel para esta nueva etapa. Para no regalarte algo que termine juntando polvo digital, calibrá tu <strong class="text-blueprint-900 font-semibold">«radar técnico»</strong> respondiendo estas 7 preguntas rápidas <span class="text-slate-500 text-sm">(te lleva menos de 2 minutos)</span>:
+                </p>
+            </header>
+
+            <!-- Toast / Aviso flotante para validaciones -->
+            <div id="toast-alert" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+                <div class="bg-blueprint-950 text-white px-5 py-3 rounded-2xl shadow-xl border border-amber-400/40 flex items-center gap-3 text-sm font-medium">
+                    <span id="toast-icon" class="text-amber-400 text-lg">⚠️</span>
+                    <span id="toast-message">Aviso</span>
+                </div>
+            </div>
+
+            <!-- PREGUNTA 1: Especialidad (Máximo 2) -->
+            <section id="sec-q1" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/90 transition-colors">
+                <div class="flex items-start justify-between gap-4 mb-2">
+                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-blueprint-50 text-blueprint-800 border border-blueprint-200">01 / 07</span>
+                    <span id="q1-counter" class="font-mono text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">0 de 2 máx.</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-2">
+                    ¿En qué «trinchera» de la Ingeniería Civil estás hoy (o hacia dónde apuntas en los próximos meses)?
+                </h2>
+                <p class="text-sm text-slate-500 mt-1 mb-5">
+                    Elige la principal o marca hasta 2 opciones.
+                </p>
+
+                <div id="q1-options" class="grid grid-cols-1 gap-3">
+                    <!-- Opciones renderizadas por JS -->
+                </div>
+            </section>
+
+            <!-- PREGUNTA 2: Modalidad de batalla (Selección única) -->
+            <section id="sec-q2" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/90 transition-colors">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-blueprint-50 text-blueprint-800 border border-blueprint-200">02 / 07</span>
+                    <span class="font-mono text-xs text-slate-400">Selección única</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-2 mb-5">
+                    ¿Cuál es tu modalidad de batalla actual?
+                </h2>
+
+                <div id="q2-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Opciones renderizadas por JS -->
+                </div>
+            </section>
+
+            <!-- PREGUNTA 3: Geografía y Normativa (Selección única) -->
+            <section id="sec-q3" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/90 transition-colors">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-blueprint-50 text-blueprint-800 border border-blueprint-200">03 / 07</span>
+                    <span class="font-mono text-xs text-slate-400">Selección única</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-2 mb-5">
+                    Geografía y Normativa: ¿Qué códigos te van a quitar el sueño en 2027?
+                </h2>
+
+                <div id="q3-options" class="grid grid-cols-1 gap-3">
+                    <!-- Opciones renderizadas por JS -->
+                </div>
+            </section>
+
+            <!-- PREGUNTA 4: Copiloto con IA (Selección única o hasta 2) -->
+            <section id="sec-q4" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/90 transition-colors">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-blueprint-50 text-blueprint-800 border border-blueprint-200">04 / 07</span>
+                    <span id="q4-counter" class="font-mono text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">0 de 2 máx.</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-2">
+                    Si pudieras tener un «copiloto con IA» mañana mismo en tu escritorio, ¿qué tarea pesada le delegarías primero?
+                </h2>
+                <p class="text-sm text-slate-500 mt-1 mb-5">
+                    Elige tu prioridad nº 1 o marca hasta 2 tareas clave.
+                </p>
+
+                <div id="q4-options" class="grid grid-cols-1 gap-3">
+                    <!-- Opciones renderizadas por JS -->
+                </div>
+            </section>
+
+            <!-- PREGUNTA 5: Licencia Universitaria (UTN-FRSF) que toca despedir -->
+            <section id="sec-q5" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/90 transition-colors relative overflow-hidden">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200">05 / 07</span>
+                    <span class="font-mono text-xs text-amber-700 font-medium">🎓 Fin de etapa académica</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-2">
+                    Tu licencia universitaria (UTN-FRSF) que ya toca despedir:
+                </h2>
+                <p class="text-sm text-slate-600 mt-1.5 mb-5 leading-relaxed">
+                    Sabemos que se acaba el acceso académico. Cuéntame sobre la herramienta principal que usabas con esa licencia para evaluar si conviene renovarla, buscarle alternativa o complementarla:
+                </p>
+
+                <div class="space-y-5">
+                    <!-- Sub-bloque A: Selección de licencia -->
+                    <div>
+                        <label class="block text-xs font-mono uppercase tracking-wider text-slate-500 mb-2.5">
+                            1. ¿Qué licencia(s) educativa(s) usabas principalmente?
+                        </label>
+                        <div id="uni-license-chips" class="flex flex-wrap gap-2 mb-3">
+                            <!-- Chips generados por JS -->
+                        </div>
+                        <input 
+                            type="text" 
+                            id="uni-license-name" 
+                            placeholder="Nombre exacto o versión (ej.: Autodesk Civil 3D 2025, CYPECAD, paquete Office/MATLAB...)"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blueprint-600 focus:bg-white transition-all text-sm"
+                        >
+                    </div>
+
+                    <!-- Sub-bloque B: Para qué tareas la usabas -->
+                    <div>
+                        <label for="uni-license-use" class="block text-xs font-mono uppercase tracking-wider text-slate-500 mb-2">
+                            2. ¿Para qué tareas la usabas principalmente?
+                        </label>
+                        <div id="uni-use-tags" class="flex flex-wrap gap-1.5 mb-2.5">
+                            <!-- Etiquetas rápidas de uso -->
+                        </div>
+                        <input 
+                            type="text" 
+                            id="uni-license-use" 
+                            placeholder="Ej.: Calcular pórticos de hormigón para el Proyecto Final, armar planos de replanteo..."
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blueprint-600 focus:bg-white transition-all text-sm"
+                        >
+                    </div>
+
+                    <!-- Sub-bloque C: Lo mejor y Lo peor (2 columnas en desktop, apilado en móvil) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                        <!-- Lo mejor -->
+                        <div class="bg-emerald-50/50 border border-emerald-200/80 rounded-2xl p-4">
+                            <label for="uni-license-best" class="flex items-center gap-2 text-sm font-bold text-emerald-900 mb-1.5">
+                                <span class="text-base">👍</span>
+                                <span>Lo mejor</span>
+                            </label>
+                            <p class="text-xs text-emerald-800/80 mb-2.5">
+                                ¿Qué te encantaba o te salvaba la vida de esa herramienta?
+                            </p>
+                            <textarea 
+                                id="uni-license-best" 
+                                rows="3"
+                                placeholder="Ej.: Me generaba los planos de armado automático, es súper intuitivo, todo el mundo usa el mismo formato..."
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all text-sm resize-none"
+                            ></textarea>
+                        </div>
+
+                        <!-- Lo peor -->
+                        <div class="bg-rose-50/50 border border-rose-200/80 rounded-2xl p-4">
+                            <label for="uni-license-worst" class="flex items-center gap-2 text-sm font-bold text-rose-900 mb-1.5">
+                                <span class="text-base">👎</span>
+                                <span>Lo peor / lo que te frustraba</span>
+                            </label>
+                            <p class="text-xs text-rose-800/80 mb-2.5">
+                                ¿Qué le faltaba, qué te trababa o qué odiabas de usarla?
+                            </p>
+                            <textarea 
+                                id="uni-license-worst" 
+                                rows="3"
+                                placeholder="Ej.: Pesadísimo para la compu, la interfaz parece de los 90, me cuesta sacar memorias claras o adaptar normas..."
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500 transition-all text-sm resize-none"
+                            ></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PREGUNTA 6: Stack de Software actual (Chips + Texto libre) -->
+            <section id="sec-q6" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/90 transition-colors">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-blueprint-50 text-blueprint-800 border border-blueprint-200">06 / 07</span>
+                    <span class="font-mono text-xs text-slate-400">Opcional / Múltiple</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-2">
+                    ¿Qué software ya tienes dominado o instalado en tu compu (para no repetir ni chocar)?
+                </h2>
+                <p class="text-sm text-slate-500 mt-1 mb-5">
+                    Toca los que ya usás o tenés instalados y agregá cualquier otro abajo:
+                </p>
+
+                <!-- Chips de software -->
+                <div id="software-chips" class="flex flex-wrap gap-2.5 mb-5">
+                    <!-- Chips generados por JS -->
+                </div>
+
+                <!-- Campo libre adicional -->
+                <div>
+                    <label for="software-extra" class="block text-xs font-mono uppercase tracking-wider text-slate-500 mb-2">
+                        Otros programas, versiones o comentarios sobre tu PC / Mac:
+                    </label>
+                    <input 
+                        type="text" 
+                        id="software-extra" 
+                        placeholder="Ej.: Uso Windows con 16GB RAM / Uso Mac / Tengo Notion, Mathcad..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blueprint-600 focus:bg-white transition-all text-sm sm:text-base"
+                    >
+                </div>
+            </section>
+
+            <!-- PREGUNTA 7: Nivel Geek / Explorador (Selección única) -->
+            <section id="sec-q7" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/90 transition-colors">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-blueprint-50 text-blueprint-800 border border-blueprint-200">07 / 07</span>
+                    <span class="font-mono text-xs text-slate-400">Selección única</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-2 mb-5">
+                    Nivel de espíritu «geek / explorador» con la Inteligencia Artificial:
+                </h2>
+
+                <div id="q7-options" class="grid grid-cols-1 gap-3">
+                    <!-- Opciones renderizadas por JS -->
+                </div>
+            </section>
+
+            <!-- Botón Principal de Envío -->
+            <div class="pt-2 pb-6">
+                <button 
+                    id="generate-btn" 
+                    type="button"
+                    class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-blueprint-900 via-blueprint-800 to-blueprint-900 hover:from-blueprint-950 hover:to-blueprint-800 text-white font-bold text-lg shadow-lg shadow-blueprint-900/20 border border-blueprint-700/50 flex items-center justify-center gap-3 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                >
+                    <span>✨ Generar mi Ficha Técnica</span>
+                </button>
+                <p id="validation-hint" class="text-center text-xs text-slate-500 mt-3 font-mono">
+                    Completá las preguntas de selección (1, 2, 3, 4 y 7) para generar tu ficha de calibración.
+                </p>
+            </div>
+        </div>
+
+        <!-- VISTA 2: FICHA TÉCNICA / BLUEPRINT RESULTADO (Oculta inicialmente) -->
+        <div id="result-view" class="hidden space-y-6">
+            
+            <!-- Tarjeta Blueprint Principal -->
+            <div class="blueprint-card text-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-blueprint-600/40 relative overflow-hidden">
+                <!-- Marco técnico interior -->
+                <div class="border border-white/15 rounded-2xl p-5 sm:p-8 relative">
+                    
+                    <!-- Encabezado de Ficha Técnica -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/15">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono text-xs font-semibold mb-2">
+                                <span>🎓</span> CALIBRACIÓN COMPLETADA
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                                Radar Técnico - Ficha de Calibración
+                            </h2>
+                            <p class="text-blueprint-200 text-sm mt-1">
+                                UTN-FRSF • Edición Triple Celebración (Título, Cumple & Navidad)
+                            </p>
+                        </div>
+                        <div class="font-mono text-xs text-blueprint-200/80 bg-white/5 px-3.5 py-2.5 rounded-xl border border-white/10 self-start sm:self-auto">
+                            <div>DOC: RADAR-2027</div>
+                            <div>ESTADO: <span class="text-amber-400 font-bold">LISTO P/ ENVIAR</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Resumen Estructurado de Respuestas -->
+                    <div id="blueprint-summary-content" class="py-6 space-y-5 text-sm sm:text-base">
+                        <!-- Inyectado dinámicamente -->
+                    </div>
+
+                    <!-- Pie de Plano -->
+                    <div class="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-blueprint-200/70">
+                        <span>PROYECTISTA: NUEVA INGENIERA CIVIL</span>
+                        <span>DESTINO: CALIBRACIÓN DE HERRAMIENTAS IA</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Acciones Directas para WhatsApp -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 space-y-4">
+                <div class="text-center max-w-md mx-auto mb-2">
+                    <h3 class="text-lg font-bold text-slate-900">¡Todo listo! Enviáselo por WhatsApp</h3>
+                    <p class="text-sm text-slate-500 mt-1">
+                        Podés abrir WhatsApp directo con el mensaje armado o copiarlo para pegarlo en el chat.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <!-- Botón 1: Enviar directo por WhatsApp -->
+                    <a 
+                        id="whatsapp-direct-btn"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="py-4 px-5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-base shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2.5 transition-all active:scale-98"
+                    >
+                        <span class="text-xl">💬</span>
+                        <span>Enviar por WhatsApp</span>
+                    </a>
+
+                    <!-- Botón 2: Copiar al portapapeles -->
+                    <button 
+                        id="copy-summary-btn"
+                        type="button"
+                        class="py-4 px-5 rounded-2xl bg-blueprint-900 hover:bg-blueprint-950 text-white font-bold text-base shadow-md flex items-center justify-center gap-2.5 transition-all active:scale-98 cursor-pointer"
+                    >
+                        <span id="copy-icon" class="text-xl">📋</span>
+                        <span id="copy-text">Copiar resumen</span>
+                    </button>
+                </div>
+
+                <!-- Botón discreto para volver a editar -->
+                <div class="pt-3 text-center">
+                    <button 
+                        id="edit-answers-btn"
+                        type="button"
+                        class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-blueprint-800 py-2 px-4 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
+                    >
+                        <span>← Editar respuestas</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Textarea oculto para fallback seguro de copiado en iFrames -->
+    <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
+    <script>
+        // ==========================================
+        // 1. DATOS DEL CUESTIONARIO (7 PREGUNTAS)
+        // ==========================================
+        const quizData = {
+            q1: [
+                { id: 'estructural', emoji: '🏗️', title: 'Cálculo Estructural', desc: 'hormigón, acero, estructuras sismorresistentes, naves, edificios' },
+                { id: 'bim', emoji: '📐', title: 'Proyecto, Delineación y BIM', desc: 'planos en CAD, modelado 3D, arquitectura técnica, detalles constructivos' },
+                { id: 'geotecnia', emoji: '⛰️', title: 'Geotecnia, Cimentaciones y Suelos', desc: 'estudios de suelo, pilotes, taludes, contenciones' },
+                { id: 'hidraulica', emoji: '💧', title: 'Hidráulica y Saneamiento', desc: 'redes, drenajes, obras hídricas, hidrología' },
+                { id: 'vias', emoji: '🛣️', title: 'Vías de Comunicación, Transporte y Topografía', desc: 'caminos, pavimentos, movimiento de suelos' },
+                { id: 'gestion', emoji: '👷‍♀️', title: 'Gestión, Dirección y Control de Obra', desc: 'cómputos, presupuestos, certificaciones, pliegos, planificación' },
+                { id: 'explorando', emoji: '🤔', title: 'Todavía explorando / un poco de todo', desc: 'estoy en etapa de aterrizaje y quiero herramientas versátiles' }
+            ],
+            q2: [
+                { id: 'dependencia', emoji: '🏢', text: 'Trabajo en relación de dependencia (estudio de ingeniería, constructora u organismo público) y uso las licencias de la oficina.' },
+                { id: 'freelance', emoji: '💻', text: 'Trabajo por mi cuenta / freelance / proyectos independientes (necesito mis propias herramientas).' },
+                { id: 'buscando', emoji: '🎯', text: 'Estoy buscando mi primera oportunidad / armando portfolio / haciendo posgrado.' },
+                { id: 'hibrido', emoji: '⚖️', text: 'Mitad oficina, mitad proyectos propios por fuera.' }
+            ],
+            q3: [
+                { id: 'argentina', emoji: '🇦🇷', title: '100 % Argentina', desc: 'CIRSOC de nueva generación, INPRES-CIRSOC, reglamentos locales' },
+                { id: 'espana', emoji: '🇪🇸', title: 'Rumbo a España / Europa', desc: 'Código Estructural, CTE, Eurocódigos — ¡Barcelona en el horizonte!' },
+                { id: 'puente', emoji: '🌍', title: 'Modo Puente (Argentina + España)', desc: 'quiero tener un pie en cada lado o ir preparando el salto' }
+            ],
+            q4: [
+                { id: 'planos', emoji: '📐', text: '«Que me ayude a dibujar, corregir planos DWG y sacar cómputos/mediciones más rápido».' },
+                { id: 'calculo', emoji: '📊', text: '«Que me automatice planillas de cálculo, memorias y verificaciones repetitivas (tipo Excel con esteroides o Python)».' },
+                { id: 'normativa', emoji: '📚', text: '«Que me lea reglamentos eternos, pliegos y normativas, me compare normas y me ayude a redactar informes técnicos impecables».' },
+                { id: 'modelado', emoji: '🏗️', text: '«Que me ayude a modelar y predimensionar estructuras o resolver problemas geotécnicos/hidráulicos específicos».' }
+            ],
+            q5UniChips: [
+                'AutoCAD', 'Civil 3D', 'Revit', 'CYPE', 'SAP2000', 
+                'ETABS', 'RAM Elements', 'MATLAB', 'Otro'
+            ],
+            q5UseTags: [
+                'Planos 2D / DWG', 'Modelado BIM 3D', 'Cálculo estructural', 
+                'Tesis / Proyecto Final', 'Simulación hidráulica/vial', 'Programación / Cálculo numérico'
+            ],
+            q6Chips: [
+                'AutoCAD', 'Civil 3D', 'Revit', 'CYPE', 'SAP2000', 'ETABS', 
+                'RAM', 'Excel avanzado', 'Python', 'QGIS', 'Project / Primavera'
+            ],
+            q7: [
+                { id: 'practico', emoji: '⚡', title: 'Práctico', desc: 'Quiero algo que abra y funcione ya, sin tener que programar ni configurar nada raro.' },
+                { id: 'curioso', emoji: '🧭', title: 'Curioso', desc: 'Ya uso ChatGPT/Gemini de vez en cuando y me encantaría llevarlo al terreno técnico.' },
+                { id: 'maker', emoji: '🛠️', title: 'Builder / Maker', desc: 'Me encanta cacharrear, armar mis propias plantillas, conectar APIs o meter algo de Python.' }
+            ]
+        };
+
+        // ==========================================
+        // 2. ESTADO DE LA APLICACIÓN
+        // ==========================================
+        const state = {
+            q1: [], // máx 2
+            q2: null,
+            q3: null,
+            q4: [], // máx 2
+            q5UniSelected: [],
+            q5UniName: '',
+            q5UniUseTags: [],
+            q5UniUseText: '',
+            q5UniBest: '',
+            q5UniWorst: '',
+            q6Selected: [],
+            q6Extra: '',
+            q7: null
+        };
+
+        // ==========================================
+        // 3. UTILIDADES DE INTERFAZ Y VALIDACIÓN
+        // ==========================================
+        let toastTimeout;
+        function showToast(message, icon = '⚠️') {
+            const toast = document.getElementById('toast-alert');
+            document.getElementById('toast-message').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+            
+            toast.classList.remove('hidden');
+            toast.firstElementChild.classList.remove('shake-alert');
+            void toast.firstElementChild.offsetWidth;
+            toast.firstElementChild.classList.add('shake-alert');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+
+        function updateProgress() {
+            let completed = 0;
+            if (state.q1.length > 0) completed++;
+            if (state.q2 !== null) completed++;
+            if (state.q3 !== null) completed++;
+            if (state.q4.length > 0) completed++;
+            
+            const hasQ5 = state.q5UniSelected.length > 0 || 
+                          state.q5UniName.trim().length > 0 || 
+                          state.q5UniUseTags.length > 0 ||
+                          state.q5UniUseText.trim().length > 0 ||
+                          state.q5UniBest.trim().length > 0 || 
+                          state.q5UniWorst.trim().length > 0;
+            if (hasQ5) completed++;
+
+            if (state.q6Selected.length > 0 || state.q6Extra.trim().length > 0) completed++;
+            if (state.q7 !== null) completed++;
+
+            const percentage = Math.round((completed / 7) * 100);
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('progress-text').textContent = `${completed} / 7`;
+        }
+
+        // ==========================================
+        // 4. RENDERIZADO DE PREGUNTAS
+        // ==========================================
+        function renderQ1() {
+            const container = document.getElementById('q1-options');
+            container.innerHTML = '';
+
+            quizData.q1.forEach(item => {
+                const isSelected = state.q1.includes(item.id);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `option-card w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3.5 cursor-pointer ${
+                    isSelected 
+                        ? 'border-blueprint-600 bg-blueprint-50/80 shadow-xs' 
+                        : 'border-slate-200/90 bg-white hover:border-blueprint-300 hover:bg-slate-50/60'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="text-2xl leading-none mt-0.5 select-none">${item.emoji}</span>
+                    <div class="flex-1">
+                        <div class="font-bold text-slate-900 text-sm sm:text-base">${item.title}</div>
+                        <div class="text-xs sm:text-sm text-slate-500 mt-0.5">(${item.desc})</div>
+                    </div>
+                    <div class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                        isSelected ? 'bg-blueprint-600 border-blueprint-600 text-white' : 'border-slate-300 bg-white'
+                    }">
+                        ${isSelected ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>' : ''}
+                    </div>
+                `;
+
+                btn.addEventListener('click', () => {
+                    if (isSelected) {
+                        state.q1 = state.q1.filter(id => id !== item.id);
+                    } else {
+                        if (state.q1.length >= 2) {
+                            showToast('Podés elegir hasta 2 especialidades principales. Desmarcá una para cambiar.', '📐');
+                            return;
+                        }
+                        state.q1.push(item.id);
+                    }
+                    document.getElementById('q1-counter').textContent = `${state.q1.length} de 2 máx.`;
+                    document.getElementById('q1-counter').className = `font-mono text-xs font-medium px-2.5 py-1 rounded-full ${
+                        state.q1.length > 0 ? 'bg-blueprint-100 text-blueprint-900' : 'bg-slate-100 text-slate-500'
+                    }`;
+                    renderQ1();
+                    updateProgress();
+                });
+
+                container.appendChild(btn);
+            });
+        }
+
+        function renderQ2() {
+            const container = document.getElementById('q2-options');
+            container.innerHTML = '';
+
+            quizData.q2.forEach(item => {
+                const isSelected = state.q2 === item.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `option-card w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3 cursor-pointer ${
+                    isSelected 
+                        ? 'border-blueprint-600 bg-blueprint-50/80 shadow-xs' 
+                        : 'border-slate-200/90 bg-white hover:border-blueprint-300 hover:bg-slate-50/60'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="text-xl leading-none mt-0.5 select-none">${item.emoji}</span>
+                    <div class="flex-1 text-sm font-medium text-slate-800 leading-snug">${item.text}</div>
+                    <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 ${
+                        isSelected ? 'border-blueprint-600' : 'border-slate-300'
+                    }">
+                        ${isSelected ? '<div class="w-2.5 h-2.5 rounded-full bg-blueprint-600"></div>' : ''}
+                    </div>
+                `;
+
+                btn.addEventListener('click', () => {
+                    state.q2 = item.id;
+                    renderQ2();
+                    updateProgress();
+                });
+
+                container.appendChild(btn);
+            });
+        }
+
+        function renderQ3() {
+            const container = document.getElementById('q3-options');
+            container.innerHTML = '';
+
+            quizData.q3.forEach(item => {
+                const isSelected = state.q3 === item.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `option-card w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3.5 cursor-pointer ${
+                    isSelected 
+                        ? 'border-blueprint-600 bg-blueprint-50/80 shadow-xs' 
+                        : 'border-slate-200/90 bg-white hover:border-blueprint-300 hover:bg-slate-50/60'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="text-2xl leading-none select-none">${item.emoji}</span>
+                    <div class="flex-1">
+                        <div class="font-bold text-slate-900 text-sm sm:text-base">${item.title}</div>
+                        <div class="text-xs sm:text-sm text-slate-500 mt-0.5">(${item.desc})</div>
+                    </div>
+                    <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                        isSelected ? 'border-blueprint-600' : 'border-slate-300'
+                    }">
+                        ${isSelected ? '<div class="w-2.5 h-2.5 rounded-full bg-blueprint-600"></div>' : ''}
+                    </div>
+                `;
+
+                btn.addEventListener('click', () => {
+                    state.q3 = item.id;
+                    renderQ3();
+                    updateProgress();
+                });
+
+                container.appendChild(btn);
+            });
+        }
+
+        function renderQ4() {
+            const container = document.getElementById('q4-options');
+            container.innerHTML = '';
+
+            quizData.q4.forEach(item => {
+                const isSelected = state.q4.includes(item.id);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `option-card w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3.5 cursor-pointer ${
+                    isSelected 
+                        ? 'border-blueprint-600 bg-blueprint-50/80 shadow-xs' 
+                        : 'border-slate-200/90 bg-white hover:border-blueprint-300 hover:bg-slate-50/60'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="text-xl leading-none mt-0.5 select-none">${item.emoji}</span>
+                    <div class="flex-1 text-sm sm:text-base font-medium text-slate-800 leading-snug">${item.text}</div>
+                    <div class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                        isSelected ? 'bg-blueprint-600 border-blueprint-600 text-white' : 'border-slate-300 bg-white'
+                    }">
+                        ${isSelected ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>' : ''}
+                    </div>
+                `;
+
+                btn.addEventListener('click', () => {
+                    if (isSelected) {
+                        state.q4 = state.q4.filter(id => id !== item.id);
+                    } else {
+                        if (state.q4.length >= 2) {
+                            showToast('Podés elegir hasta 2 tareas prioritarias para tu copiloto.', '🤖');
+                            return;
+                        }
+                        state.q4.push(item.id);
+                    }
+                    document.getElementById('q4-counter').textContent = `${state.q4.length} de 2 máx.`;
+                    document.getElementById('q4-counter').className = `font-mono text-xs font-medium px-2.5 py-1 rounded-full ${
+                        state.q4.length > 0 ? 'bg-blueprint-100 text-blueprint-900' : 'bg-slate-100 text-slate-500'
+                    }`;
+                    renderQ4();
+                    updateProgress();
+                });
+
+                container.appendChild(btn);
+            });
+        }
+
+        function renderQ5UniSection() {
+            // Chips de licencias universitarias
+            const chipsContainer = document.getElementById('uni-license-chips');
+            chipsContainer.innerHTML = '';
+
+            quizData.q5UniChips.forEach(lic => {
+                const isSelected = state.q5UniSelected.includes(lic);
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = `option-card px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer flex items-center gap-1.5 ${
+                    isSelected 
+                        ? 'bg-amber-500 text-white border-amber-600 shadow-xs' 
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400 hover:bg-white'
+                }`;
+
+                chip.innerHTML = `
+                    <span>${isSelected ? '✓' : '+'}</span>
+                    <span>${lic}</span>
+                `;
+
+                chip.addEventListener('click', () => {
+                    if (isSelected) {
+                        state.q5UniSelected = state.q5UniSelected.filter(s => s !== lic);
+                    } else {
+                        state.q5UniSelected.push(lic);
+                    }
+                    renderQ5UniSection();
+                    updateProgress();
+                });
+
+                chipsContainer.appendChild(chip);
+            });
+
+            // Etiquetas rápidas de tareas/usos
+            const tagsContainer = document.getElementById('uni-use-tags');
+            tagsContainer.innerHTML = '';
+
+            quizData.q5UseTags.forEach(tag => {
+                const isSelected = state.q5UniUseTags.includes(tag);
+                const tagBtn = document.createElement('button');
+                tagBtn.type = 'button';
+                tagBtn.className = `option-card px-2.5 py-1 rounded-lg text-xs font-medium border transition-all cursor-pointer ${
+                    isSelected 
+                        ? 'bg-blueprint-800 text-white border-blueprint-800' 
+                        : 'bg-blueprint-50/60 text-blueprint-900 border-blueprint-200/80 hover:bg-blueprint-100/70'
+                }`;
+                tagBtn.textContent = `${isSelected ? '✓ ' : ''}${tag}`;
+
+                tagBtn.addEventListener('click', () => {
+                    if (isSelected) {
+                        state.q5UniUseTags = state.q5UniUseTags.filter(t => t !== tag);
+                    } else {
+                        state.q5UniUseTags.push(tag);
+                    }
+                    renderQ5UniSection();
+                    updateProgress();
+                });
+
+                tagsContainer.appendChild(tagBtn);
+            });
+        }
+
+        function renderQ6Chips() {
+            const container = document.getElementById('software-chips');
+            container.innerHTML = '';
+
+            quizData.q6Chips.forEach(soft => {
+                const isSelected = state.q6Selected.includes(soft);
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = `option-card px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer flex items-center gap-1.5 ${
+                    isSelected 
+                        ? 'bg-blueprint-900 text-white border-blueprint-900 shadow-xs' 
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-blueprint-400 hover:bg-white'
+                }`;
+
+                chip.innerHTML = `
+                    <span>${isSelected ? '✓' : '+'}</span>
+                    <span>${soft}</span>
+                `;
+
+                chip.addEventListener('click', () => {
+                    if (isSelected) {
+                        state.q6Selected = state.q6Selected.filter(s => s !== soft);
+                    } else {
+                        state.q6Selected.push(soft);
+                    }
+                    renderQ6Chips();
+                    updateProgress();
+                });
+
+                container.appendChild(chip);
+            });
+        }
+
+        function renderQ7() {
+            const container = document.getElementById('q7-options');
+            container.innerHTML = '';
+
+            quizData.q7.forEach(item => {
+                const isSelected = state.q7 === item.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `option-card w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3.5 cursor-pointer ${
+                    isSelected 
+                        ? 'border-amber-500 bg-amber-50/60 shadow-xs' 
+                        : 'border-slate-200/90 bg-white hover:border-blueprint-300 hover:bg-slate-50/60'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="text-2xl leading-none mt-0.5 select-none">${item.emoji}</span>
+                    <div class="flex-1">
+                        <div class="font-bold text-slate-900 text-sm sm:text-base">${item.title}</div>
+                        <div class="text-xs sm:text-sm text-slate-600 mt-0.5">${item.desc}</div>
+                    </div>
+                    <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-1 ${
+                        isSelected ? 'border-amber-600' : 'border-slate-300'
+                    }">
+                        ${isSelected ? '<div class="w-2.5 h-2.5 rounded-full bg-amber-600"></div>' : ''}
+                    </div>
+                `;
+
+                btn.addEventListener('click', () => {
+                    state.q7 = item.id;
+                    renderQ7();
+                    updateProgress();
+                });
+
+                container.appendChild(btn);
+            });
+        }
+
+        // ==========================================
+        // 5. GENERACIÓN DE FICHA Y TEXTO WHATSAPP
+        // ==========================================
+        function buildSummaryData() {
+            const q1Items = state.q1.map(id => quizData.q1.find(x => x.id === id));
+            const q2Item = quizData.q2 ? quizData.q2.find(x => x.id === state.q2) : null;
+            const q3Item = quizData.q3 ? quizData.q3.find(x => x.id === state.q3) : null;
+            const q4Items = state.q4.map(id => quizData.q4.find(x => x.id === id));
+            const q7Item = state.q7 ? quizData.q7.find(x => x.id === state.q7) : null;
+
+            // Consolidar Licencia Universitaria (Q5)
+            const uniLicenses = [...state.q5UniSelected];
+            if (state.q5UniName.trim()) {
+                uniLicenses.push(state.q5UniName.trim());
+            }
+
+            const uniUses = [...state.q5UniUseTags];
+            if (state.q5UniUseText.trim()) {
+                uniUses.push(state.q5UniUseText.trim());
+            }
+
+            const uniBest = state.q5UniBest.trim();
+            const uniWorst = state.q5UniWorst.trim();
+
+            // Consolidar Software Actual (Q6)
+            const softList = [...state.q6Selected];
+            if (state.q6Extra.trim()) {
+                softList.push(state.q6Extra.trim());
+            }
+
+            return { 
+                q1Items, 
+                q2Item, 
+                q3Item, 
+                q4Items, 
+                uniLicenses, 
+                uniUses, 
+                uniBest, 
+                uniWorst, 
+                softList, 
+                q7Item 
+            };
+        }
+
+        function generateWhatsAppText(data) {
+            const q1Text = data.q1Items.map(i => `${i.emoji} ${i.title}`).join(' + ');
+            const q2Text = data.q2Item ? data.q2Item.text : 'No especificado';
+            const q3Text = data.q3Item ? `${data.q3Item.emoji} ${data.q3Item.title}` : 'No especificado';
+            const q4Text = data.q4Items.map(i => `• ${i.text}`).join('\n');
+            
+            const uniLicText = data.uniLicenses.length > 0 ? data.uniLicenses.join(', ') : 'No especificada';
+            const uniUseText = data.uniUses.length > 0 ? data.uniUses.join(' | ') : 'No especificado';
+            const uniBestText = data.uniBest || 'Sin comentarios';
+            const uniWorstText = data.uniWorst || 'Sin comentarios';
+
+            const q6Text = data.softList.length > 0 ? data.softList.join(', ') : 'Ninguno especificado todavía';
+            const q7Text = data.q7Item ? `${data.q7Item.emoji} ${data.q7Item.title}` : 'No especificado';
+
+            return `🚀 *MI RADAR TÉCNICO — KIT DE INGENIERÍA CIVIL* 🎓
+_(Edición Triple Celebración: UTN-FRSF • Cumple • Navidad)_
+
+*1. Trinchera / Especialidad:*
+${q1Text}
+
+*2. Modalidad actual:*
+${q2Text}
+
+*3. Geografía y Normativa 2027:*
+${q3Text}
+
+*4. Copiloto IA prioritario:*
+${q4Text}
+
+*5. Licencia Universitaria (UTN-FRSF) que vence:*
+• *Herramienta:* ${uniLicText}
+• *Uso principal:* ${uniUseText}
+• 👍 *Lo mejor:* ${uniBestText}
+• 👎 *Lo peor:* ${uniWorstText}
+
+*6. Software que ya tengo / domino:*
+${q6Text}
+
+*7. Espíritu IA:*
+${q7Text}
+
+¡Listo para calibrar el kit! 🛠️✨`;
+        }
+
+        function renderBlueprintResult() {
+            const data = buildSummaryData();
+            const container = document.getElementById('blueprint-summary-content');
+
+            const q1Html = data.q1Items.map(i => `<span class="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 px-3 py-1 rounded-lg text-white font-semibold text-xs sm:text-sm">${i.emoji} ${i.title}</span>`).join(' ');
+            
+            const q4Html = data.q4Items.map(i => `<div class="text-white/95 text-xs sm:text-sm bg-white/5 border-l-2 border-amber-400 pl-3 py-1.5 rounded-r-lg">${i.text}</div>`).join('');
+
+            const uniLicHtml = data.uniLicenses.length > 0
+                ? data.uniLicenses.map(l => `<span class="inline-block bg-amber-500/20 border border-amber-400/40 text-amber-200 font-semibold text-xs px-2.5 py-0.5 rounded-md">${l}</span>`).join(' ')
+                : '<span class="text-blueprint-200/70 italic text-xs">No especificada</span>';
+
+            const uniUseHtml = data.uniUses.length > 0
+                ? data.uniUses.join(' • ')
+                : '<span class="text-blueprint-200/70 italic">No especificado</span>';
+
+            const softHtml = data.softList.length > 0 
+                ? data.softList.map(s => `<span class="inline-block bg-blueprint-800/80 border border-blueprint-500/40 text-blueprint-100 font-mono text-xs px-2.5 py-1 rounded-md">${s}</span>`).join(' ')
+                : '<span class="text-blueprint-200/70 italic text-xs">Sin software previo marcado</span>';
+
+            container.innerHTML = `
+                <div>
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1.5">01 // Trinchera Principal</div>
+                    <div class="flex flex-wrap gap-2">${q1Html}</div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white/5 p-3.5 rounded-xl border border-white/10">
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">02 // Modalidad</div>
+                        <div class="text-white text-xs sm:text-sm font-medium leading-snug">${data.q2Item.text}</div>
+                    </div>
+                    <div class="bg-white/5 p-3.5 rounded-xl border border-white/10">
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">03 // Normativa 2027</div>
+                        <div class="text-white text-sm font-bold">${data.q3Item.emoji} ${data.q3Item.title}</div>
+                        <div class="text-blueprint-200 text-xs mt-0.5">${data.q3Item.desc}</div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1.5">04 // Misión del Copiloto IA</div>
+                    <div class="space-y-2">${q4Html}</div>
+                </div>
+
+                <!-- Bloque destacado para la Licencia Universitaria (05) -->
+                <div class="bg-white/5 p-4 rounded-2xl border border-amber-400/30 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400">05 // Licencia Universitaria (UTN-FRSF)</div>
+                        <div class="flex flex-wrap gap-1.5">${uniLicHtml}</div>
+                    </div>
+                    <div class="text-xs sm:text-sm text-blueprint-100">
+                        <span class="text-blueprint-300 font-semibold">Uso principal:</span> ${uniUseHtml}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div class="bg-emerald-950/40 border border-emerald-400/25 rounded-xl p-3">
+                            <div class="text-xs font-bold text-emerald-300 mb-1">👍 Lo mejor</div>
+                            <div class="text-xs text-white/90 leading-relaxed">${data.uniBest ? data.uniBest : '<span class="italic text-white/50">Sin comentarios</span>'}</div>
+                        </div>
+                        <div class="bg-rose-950/40 border border-rose-400/25 rounded-xl p-3">
+                            <div class="text-xs font-bold text-rose-300 mb-1">👎 Lo peor / frustraciones</div>
+                            <div class="text-xs text-white/90 leading-relaxed">${data.uniWorst ? data.uniWorst : '<span class="italic text-white/50">Sin comentarios</span>'}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1.5">06 // Stack Actual</div>
+                        <div class="flex flex-wrap gap-1.5">${softHtml}</div>
+                    </div>
+                    <div>
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1.5">07 // Perfil Explorador IA</div>
+                        <div class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/40 px-3 py-1.5 rounded-xl text-white font-bold text-sm">
+                            <span>${data.q7Item.emoji}</span>
+                            <span>${data.q7Item.title}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Configurar enlace directo de WhatsApp
+            const waText = generateWhatsAppText(data);
+            const encodedText = encodeURIComponent(waText);
+            document.getElementById('whatsapp-direct-btn').href = `https://wa.me/?text=${encodedText}`;
+            document.getElementById('clipboard-helper').value = waText;
+        }
+
+        // ==========================================
+        // 6. EVENT LISTENERS E INICIALIZACIÓN
+        // ==========================================
+        document.getElementById('uni-license-name').addEventListener('input', (e) => {
+            state.q5UniName = e.target.value;
+            updateProgress();
+        });
+
+        document.getElementById('uni-license-use').addEventListener('input', (e) => {
+            state.q5UniUseText = e.target.value;
+            updateProgress();
+        });
+
+        document.getElementById('uni-license-best').addEventListener('input', (e) => {
+            state.q5UniBest = e.target.value;
+            updateProgress();
+        });
+
+        document.getElementById('uni-license-worst').addEventListener('input', (e) => {
+            state.q5UniWorst = e.target.value;
+            updateProgress();
+        });
+
+        document.getElementById('software-extra').addEventListener('input', (e) => {
+            state.q6Extra = e.target.value;
+            updateProgress();
+        });
+
+        document.getElementById('generate-btn').addEventListener('click', () => {
+            // Validar preguntas de selección obligatorias (1, 2, 3, 4 y 7)
+            const missing = [];
+            if (state.q1.length === 0) missing.push({ num: 1, el: 'sec-q1' });
+            if (!state.q2) missing.push({ num: 2, el: 'sec-q2' });
+            if (!state.q3) missing.push({ num: 3, el: 'sec-q3' });
+            if (state.q4.length === 0) missing.push({ num: 4, el: 'sec-q4' });
+            if (!state.q7) missing.push({ num: 7, el: 'sec-q7' });
+
+            if (missing.length > 0) {
+                const firstMissing = document.getElementById(missing[0].el);
+                firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstMissing.classList.add('ring-2', 'ring-amber-400');
+                setTimeout(() => firstMissing.classList.remove('ring-2', 'ring-amber-400'), 2200);
+
+                const nums = missing.map(m => m.num).join(', ');
+                showToast(`Falta responder la pregunta ${nums} para calibrar tu radar.`, '🧭');
+                return;
+            }
+
+            renderBlueprintResult();
+            document.getElementById('questionnaire-view').classList.add('hidden');
+            document.getElementById('result-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.getElementById('edit-answers-btn').addEventListener('click', () => {
+            document.getElementById('result-view').classList.add('hidden');
+            document.getElementById('questionnaire-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.getElementById('copy-summary-btn').addEventListener('click', () => {
+            const helper = document.getElementById('clipboard-helper');
+            helper.classList.remove('sr-only');
+            helper.select();
+            helper.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                const copyTextEl = document.getElementById('copy-text');
+                const copyIconEl = document.getElementById('copy-icon');
+                
+                copyTextEl.textContent = '¡Copiado! Pégalo en el chat';
+                copyIconEl.textContent = '✅';
+                showToast('¡Resumen copiado! Listo para pegar en WhatsApp.', '✅');
+
+                setTimeout(() => {
+                    copyTextEl.textContent = 'Copiar resumen';
+                    copyIconEl.textContent = '📋';
+                }, 3000);
+            } catch (err) {
+                showToast('Usá el botón verde de WhatsApp directo.', '💬');
+            } finally {
+                helper.classList.add('sr-only');
+            }
+        });
+
+        // Inicializar vistas
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQ1();
+            renderQ2();
+            renderQ3();
+            renderQ4();
+            renderQ5UniSection();
+            renderQ6Chips();
+            renderQ7();
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
